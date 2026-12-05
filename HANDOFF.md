@@ -11,16 +11,69 @@ figure) with edge landmarks and demonstrates area coverage; **the user is workin
 awareness; the robot cannot sense walls/obstacles, so **virtual boundaries** through localization
 stand in for that. Subsumption suggested as an architecture.
 
-**Code written this session (all untested on the robot so far — next step is a real run):**
+**Code written this session:**
 | Item | State |
 |---|---|
-| `landmarks_hw5.txt` | **New.** Reuses the same 12 physical AprilTags already printed for HW4 (ids 0-11, 36h11, 0.1435 m — no new printing), repositioned 3 per wall, quartering each 8 ft (2.4384 m) wall into 4 equal 2 ft (0.6096 m) segments (tags at the 2/4/6 ft marks — every gap, corner-to-tag or tag-to-tag, is the same 2 ft), facing inward. **Planned positions, not yet taped down or measured** — place and re-measure before trusting a run. |
+| `landmarks_hw5.txt` | **New.** Reuses the same 12 physical AprilTags already printed for HW4 (ids 0-11, 36h11, 0.1435 m — no new printing), repositioned 3 per wall, quartering each 8 ft (2.4384 m) wall into 4 equal 2 ft (0.6096 m) segments (tags at the 2/4/6 ft marks — every gap, corner-to-tag or tag-to-tag, is the same 2 ft), facing inward. **The user has placed these and run the robot against them** (see "Robot run 1" below) — treat as physically placed, though not yet tape-measured/confirmed against the file. |
 | `apriltag_ros/cfg/tags_36h11.yaml` | **Unchanged** — already defines ids 0-11 at the right size, no rebuild of that package needed. |
-| `tools/coverage_planner.py` | **New, working.** Standalone boustrophedon (lawnmower) sweep planner, modeled on HW4's `tools/planners.py`. Verified on the Mac: `tools/.venv/bin/python tools/coverage_planner.py --start 0.35 0.35 0` writes `waypoints_hw5_coverage.txt` (8 waypoints, 8.69 m, 4 lanes at default 0.5 m spacing inside a 0.35 m margin, in the 2.4384 m arena) and `report_hw5/figures/coverage_plan.png`. Re-run with a different `--start` once the robot's actual start pose is marked. |
-| `robot_control/robot_control/closed_loop_follower.py` | **Extended, not yet rebuilt/run on the robot.** Two new optional ROS params, `arena_size` (default 0 = disabled, so HW2-4 runs are unaffected) and `boundary_margin` (default 0.35 m). New `outside_boundary()`/`avoid_boundary()` methods, checked at the top of `go_to()`'s per-step loop: if the fused pose estimate is within `boundary_margin` of a wall, it turns toward the arena centre and drives back inward instead of advancing the coverage plan, logging a new CSV event `boundary_avoid`. This plus the existing `search()` behavior gives a 3-layer subsumption stack (boundary-avoid > search/reacquire > coverage advance) for the report. |
-| `hw5_tmux.sh` / `hw5_bundle.sh` | **New**, modeled on `hw4_tmux.sh`/`hw4_bundle.sh`. `./hw5_tmux.sh` launches the 4-pane layout (camera, apriltag, motor, follower) with the virtual-boundary params on, logs to `~/hw5_runs/logs/`. |
-| `report_hw5/REPORT_PREP.md` | **New.** Architecture/subsumption-stack description, module table, the coverage-guarantee derivation for the optional 20% extra credit, a placeholder results table, and a "what's still needed" list (place tags, pick start pose, run the robot, film video, replay trajectory, write the report, code zip). |
-| Robot run | **Not done yet.** Next steps: place/measure the 12 tags at the new HW5 positions, `colcon build --packages-select robot_control` on the robot (no `apriltag_ros` rebuild needed), then `./hw5_tmux.sh`. Watch for the camera-lockup failure mode from HW4's runbook below if the camera shows 0 fps. |
+| `tools/coverage_planner.py` | **New, working.** Standalone boustrophedon (lawnmower) sweep planner, modeled on HW4's `tools/planners.py`. `tools/.venv/bin/python tools/coverage_planner.py --start 0.35 0.35 0` writes `waypoints_hw5_coverage.txt` (8 waypoints, 8.69 m, 4 lanes at default 0.5 m spacing inside a 0.35 m margin, in the 2.4384 m arena) and `report_hw5/figures/coverage_plan.png`. Re-run with different `--margin`/`--lane-spacing`/`--start` as needed — this is a pure Mac-side/data-file change, no `colcon build` needed on the robot, just `git pull` (waypoints are read from a plain file at runtime, not compiled in). |
+| `robot_control/robot_control/closed_loop_follower.py` | **Extended, built and run on the robot — works as designed.** Two new optional ROS params, `arena_size` (default 0 = disabled, so HW2-4 runs are unaffected) and `boundary_margin` (default 0.35 m). New `outside_boundary()`/`avoid_boundary()` methods, checked at the top of `go_to()`'s per-step loop: if the fused pose estimate is within `boundary_margin` of a wall, it turns toward the arena centre and drives back inward instead of advancing the coverage plan, logging a new CSV event `boundary_avoid`. This plus the existing `search()` behavior gives a 3-layer subsumption stack (boundary-avoid > search/reacquire > coverage advance) for the report. **Confirmed working in run 1**: triggered 4 times, each a correct detection near a wall with a clean recovery. |
+| `hw5_tmux.sh` / `hw5_bundle.sh` | **New, both used successfully.** `./hw5_tmux.sh` launches the 4-pane layout (camera, apriltag, motor, follower) with the virtual-boundary params on, logs to `~/hw5_runs/logs/`; `./hw5_bundle.sh` packed run 1's logs + CSV fine. |
+| `report_hw5/REPORT_PREP.md` | **New.** Architecture/subsumption-stack description, module table, the coverage-guarantee derivation for the optional 20% extra credit, a placeholder results table, and a "what's still needed" list — **update its results table and `coverage_run_trajectory.png` once a complete run exists** (run 1 was partial, see below). |
+
+### Robot run 1 (5 Dec 2026): partial, not filmed, NOT re-recorded/kept for the report
+`./hw5_tmux.sh` run from start (0.35, 0.35, 0°) with the 8-waypoint plan above. Bundle
+`runs/bundle_20261205_212223.tgz` (log folder `logs/20261205_211314/`, CSV
+`run_20261205_211355.csv`), both still only on the Mac under `runs/` (gitignored) —
+**the user did not keep/intend this run as the final take, so nothing from it is in the report
+yet; treat it as a diagnostic-only run.**
+
+**Camera was healthy the whole time (steady 10 fps)** — the HW4 camera-lockup bug did not recur.
+
+**Result: reached waypoints 1-4 (lanes 1-2 of 4), then lost localization heading to waypoint 5
+and stopped itself cleanly via the existing `NoTagError` safety stop** (no crash, no runaway):
+| Waypoint | Estimated error | Result |
+|---|---|---|
+| 1 (2.09, 0.35) | 0.0 cm, +0.0° | reached |
+| 2 (2.09, 0.93) | 3.0 cm, −1.4° | reached |
+| 3 (0.35, 0.93) | 0.0 cm, −0.1° | reached |
+| 4 (0.35, 1.51) | 0.0 cm, +0.0° | reached |
+| 5 (2.09, 1.51) | — | **never reached — lost** |
+
+Driven 6.93 m of the planned 8.69 m, 294 s, 3403° of turning (almost all search sweeps, not
+planned turns). **Root cause (diagnosed from `follower.log` + a `tools/plot_trajectory.py` replay,
+not a new bug):** mid-room, roughly equidistant from every wall's tags, is the weakest point for
+this tag-only stop-and-go localization — several search sweeps there (320°+ of turning each)
+accumulated enough heading drift that even glimpsed tags were rejected by the filter's heading
+gate (`rejected (heading off by ...)`, several ±100-170° mismatches), and the final full-circle
+sweep found nothing at all. This is the same turn-calibration-drift failure mode already
+documented in HW3/HW4's history below, not something the new HW5 code introduced.
+
+**Both new HW5 behaviors (boundary-avoid, search/reacquire) worked exactly as designed** — this
+was a good diagnostic run even though it didn't finish; it is just not being kept for the report.
+
+**Mitigation decided and applied (5 Dec 2026):** re-ran `tools/coverage_planner.py --start 0.35
+0.35 0 --margin 0.3 --lane-spacing 0.35` (was default margin 0.35 / lane-spacing 0.5), rewriting
+`waypoints_hw5_coverage.txt` to 6 lanes / 13 waypoints / 12.94 m (was 4 lanes / 8 waypoints / 8.69
+m) and `report_hw5/figures/coverage_plan.png`. Tighter lanes and a slightly smaller margin mean no
+lane row sits as far into mid-arena no-tag territory as the old waypoint 4→5 lane did. **Pure
+data-file change** — `git pull` on the robot is enough, no `colcon build` needed (waypoints are
+read from a plain file at runtime).
+
+**Next steps for the new session (in order):**
+1. **Re-run `./hw5_tmux.sh` from the same start pose, this time filming it** (the user didn't
+   record run 1 and wants a kept take). Camera is confirmed healthy, no lockup runbook needed
+   going in.
+2. **Bundle + diagnose the new run** the same way as run 1 (`./hw5_bundle.sh` on the robot, scp to
+   `runs/`, extract, `grep` the follower log for `=== reached`/`search:`/`boundary`/`Done`, and
+   `tools/.venv/bin/python tools/plot_trajectory.py <csv> --waypoints waypoints_hw5_coverage.txt
+   --landmarks landmarks_hw5.txt` for the trajectory plot) before deciding it's good enough to
+   keep.
+3. Once a complete (or acceptably good) run exists: tape-measure the true stop positions, copy the
+   trajectory plot into `report_hw5/figures/coverage_run_trajectory.png`, fill in
+   `report_hw5/REPORT_PREP.md`'s results table, write the report document and control-flow diagram,
+   and build the code zip (same recipe as HW2-4).
+4. **Deadline is Sun 6 Dec 2026, before midnight** — one day away from this handoff's timestamp.
 
 ## HW4 (reference; path planning: max-safety vs. min-time)
 
