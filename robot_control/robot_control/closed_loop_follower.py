@@ -34,6 +34,15 @@ Output:
     ~/hw2_runs/run_<time>.csv  one row per 50 ms while moving ('move'), per fix ('fix') and
                                per waypoint reached ('waypoint'); plot with
                                tools/plot_trajectory.py
+
+HW5 virtual boundary (optional, off by default): set arena_size > 0 (e.g. -p arena_size:=3.048)
+to add a boundary-avoidance check before every waypoint step. The robot has no way to sense
+walls, so this stands in for that: if the fused pose estimate ever falls within boundary_margin
+of a wall (filter drift, a bad stop, ...), the step toward the current waypoint is skipped for
+that stop and the robot instead turns to face the arena centre and drives back inward by
+BOUNDARY_RECOVERY_STEP, logging a 'boundary_avoid' event, before resuming the plan. This sits
+above ordinary waypoint-following and below nothing (it pre-empts both driving and searching),
+making a 3-layer subsumption stack: boundary-avoid > search/reacquire > coverage advance.
 """
 import csv
 import math
@@ -70,6 +79,8 @@ MAX_TURN = math.radians(95.0)   # longer turns are split into pieces of at most 
 
 SEARCH_MAX_TURNS = 2            # map-predicted tags to try before sweeping
 SEARCH_STEP = math.radians(40.0)    # sweep step, under the 64 deg field of view so no gaps
+
+BOUNDARY_RECOVERY_STEP = 0.30   # m, drive back toward the centre by this much when too close to a wall
 
 DEFAULT_ROOT = os.path.expanduser('~/ros2_ws/src/rubikpi_ros2')
 DEFAULT_WAYPOINTS = os.path.join(DEFAULT_ROOT, 'waypoints_hw2.txt')
@@ -120,6 +131,8 @@ class ClosedLoopFollowerNode(Node):
         self.settle_time = self.declare_parameter('settle_time', 1.0).value
         self.observe_time = self.declare_parameter('observe_time', 0.8).value
         self.dry_run = self.declare_parameter('dry_run', False).value
+        self.arena_size = self.declare_parameter('arena_size', 0.0).value       # 0 = disabled
+        self.boundary_margin = self.declare_parameter('boundary_margin', 0.35).value
 
         self.collecting = False
         self.sightings = {}     # tag id -> [(forward, left, phi), ...] while collecting
@@ -208,6 +221,30 @@ class ClosedLoopFollowerNode(Node):
                 return
         raise NoTagError('no tag seen in a full circle')
 
+    # ---- virtual boundary (HW5) --------------------------------------------------------
+    def outside_boundary(self):
+        """True if the current estimate falls within boundary_margin of a wall (arena_size
+        disabled, the default, always returns False)"""
+        if self.arena_size <= 0:
+            return False
+        x, y = self.est.x, self.est.y
+        lo, hi = self.boundary_margin, self.arena_size - self.boundary_margin
+        return not (lo <= x <= hi and lo <= y <= hi)
+
+    def avoid_boundary(self):
+        """Turn to face the arena centre and drive back inward; logs 'boundary_avoid'"""
+        cx = cy = self.arena_size / 2.0
+        x, y, theta = self.est.pose()
+        angle = wrap_angle(math.atan2(cy - y, cx - x) - theta)
+        self.get_logger().warn(
+            f' boundary: estimate ({x:+.3f}, {y:+.3f}) is within {self.boundary_margin} m of a '
+            f'wall; turning {math.degrees(angle):+.1f} deg toward the centre and backing off')
+        self.log('boundary_avoid', f'({x:.3f},{y:.3f})')
+        if abs(angle) >= MIN_TURN:
+            self.move('turn', angle)
+        self.move('drive', BOUNDARY_RECOVERY_STEP)
+        self.localize()
+
     # ---- motors ----------------------------------------------------------------------
     def send(self, L, R):
         msg = Float32MultiArray()
@@ -262,6 +299,9 @@ class ClosedLoopFollowerNode(Node):
     # ---- main ------------------------------------------------------------------------
     def go_to(self, goal):
         for _ in range(MAX_STEPS):
+            if self.outside_boundary():
+                self.avoid_boundary()
+                continue    # re-plan toward the goal from the recovered pose
             motion = next_motion(self.est.pose(), goal, self.step)
             if motion is None:
                 return

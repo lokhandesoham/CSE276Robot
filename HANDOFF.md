@@ -1,12 +1,37 @@
-# Handoff: CSE 276A HW4 (path planning: max-safety vs. min-time)
+# Handoff: CSE 276A HW5 (roomba-like coverage system)
 
-Last updated 24 Nov 2026 (Pacific). HW3 is below, kept for reference; HW4 is the active work.
+Last updated 4 Dec 2026 (Pacific). HW4 and HW3 are below, kept for reference; HW5 is the
+active work.
 
-**HW4 deadline: 25 Nov 2026, before midnight** (`CSE276A_26_HW4.pdf`). **Current focus: debug why
-the first robot run (`./hw4_tmux.sh safety`) didn't drive** — see "Current blocker" below; this is
-the single thing standing between here and two filmed runs + report + zip. HW3's deadline (13 Nov)
-already passed; HW3's own report fixes (video link, code zip) are still open separately, see its
-section below.
+## HW5: coverage system in an 8x8 ft arena (due Sun 6 Dec 2026, before midnight)
+`hw5-2026.pdf`: build a "roomba"-like system that navigates a 10 ft x 10 ft arena (the assignment's
+figure) with edge landmarks and demonstrates area coverage; **the user is working with an 8 ft x
+8 ft space instead** (reusing HW3/HW4's arena footprint), so everything below is sized for 8 ft
+(2.4384 m), not 10 ft. Reuses known-map localization from HW2-4 (not SLAM) for situation
+awareness; the robot cannot sense walls/obstacles, so **virtual boundaries** through localization
+stand in for that. Subsumption suggested as an architecture.
+
+**Code written this session (all untested on the robot so far — next step is a real run):**
+| Item | State |
+|---|---|
+| `landmarks_hw5.txt` | **New.** Reuses the same 12 physical AprilTags already printed for HW4 (ids 0-11, 36h11, 0.1435 m — no new printing), repositioned 3 per wall, quartering each 8 ft (2.4384 m) wall into 4 equal 2 ft (0.6096 m) segments (tags at the 2/4/6 ft marks — every gap, corner-to-tag or tag-to-tag, is the same 2 ft), facing inward. **Planned positions, not yet taped down or measured** — place and re-measure before trusting a run. |
+| `apriltag_ros/cfg/tags_36h11.yaml` | **Unchanged** — already defines ids 0-11 at the right size, no rebuild of that package needed. |
+| `tools/coverage_planner.py` | **New, working.** Standalone boustrophedon (lawnmower) sweep planner, modeled on HW4's `tools/planners.py`. Verified on the Mac: `tools/.venv/bin/python tools/coverage_planner.py --start 0.35 0.35 0` writes `waypoints_hw5_coverage.txt` (8 waypoints, 8.69 m, 4 lanes at default 0.5 m spacing inside a 0.35 m margin, in the 2.4384 m arena) and `report_hw5/figures/coverage_plan.png`. Re-run with a different `--start` once the robot's actual start pose is marked. |
+| `robot_control/robot_control/closed_loop_follower.py` | **Extended, not yet rebuilt/run on the robot.** Two new optional ROS params, `arena_size` (default 0 = disabled, so HW2-4 runs are unaffected) and `boundary_margin` (default 0.35 m). New `outside_boundary()`/`avoid_boundary()` methods, checked at the top of `go_to()`'s per-step loop: if the fused pose estimate is within `boundary_margin` of a wall, it turns toward the arena centre and drives back inward instead of advancing the coverage plan, logging a new CSV event `boundary_avoid`. This plus the existing `search()` behavior gives a 3-layer subsumption stack (boundary-avoid > search/reacquire > coverage advance) for the report. |
+| `hw5_tmux.sh` / `hw5_bundle.sh` | **New**, modeled on `hw4_tmux.sh`/`hw4_bundle.sh`. `./hw5_tmux.sh` launches the 4-pane layout (camera, apriltag, motor, follower) with the virtual-boundary params on, logs to `~/hw5_runs/logs/`. |
+| `report_hw5/REPORT_PREP.md` | **New.** Architecture/subsumption-stack description, module table, the coverage-guarantee derivation for the optional 20% extra credit, a placeholder results table, and a "what's still needed" list (place tags, pick start pose, run the robot, film video, replay trajectory, write the report, code zip). |
+| Robot run | **Not done yet.** Next steps: place/measure the 12 tags at the new HW5 positions, `colcon build --packages-select robot_control` on the robot (no `apriltag_ros` rebuild needed), then `./hw5_tmux.sh`. Watch for the camera-lockup failure mode from HW4's runbook below if the camera shows 0 fps. |
+
+## HW4 (reference; path planning: max-safety vs. min-time)
+
+**HW4's own deadline (25 Nov 2026) has already passed; work continues anyway in this new
+session as a direct continuation** (confirm with the user why/under what arrangement, if it
+matters for scope — nothing in this repo explains a late-work allowance). **Both planned robot
+runs now drive successfully end to end and reached their goals; report data is gathered and
+committed. What's left: tape-measuring the true stop positions, filming video of a run, writing
+the actual report document, and the code zip** — see "Status" and "What's still needed" below.
+HW3's deadline (13 Nov) already passed too; HW3's own report fixes (video link, code zip) are
+still open separately, see its section below.
 
 ## HW4: path planning in the 8x8 ft arena (reusing HW3's arena and HW2's known-map localization)
 HW4 is **localization with a known map**, not SLAM — it reuses `closed_loop_follower.py` /
@@ -26,48 +51,69 @@ needed, only a new offline planner. See the approved plan for full reasoning:
 | Waypoints files | Generated at the repo root with start (16 in, 16 in, 45°) = (0.4064, 0.4064, 45°) and goal (80 in, 80 in, 45°) = (2.032, 2.032, 45°) — adjust and rerun `planners.py` if the real obstacle/start/goal differ from the plan once placed. **Important:** these files must stay pure `x, y, theta` lines with no `#` comments — `waypoint_follower.load_waypoints` (used by `closed_loop_follower`) does not strip comments, unlike `ekf_slam.load_path`. |
 | `hw4_tmux.sh` | **New**, modeled on `hw2_tmux.sh`: `./hw4_tmux.sh safety` or `./hw4_tmux.sh time`, same 4-pane camera/apriltag/motor/follower layout, logs to `~/hw4_runs/logs/`. |
 | `hw4_bundle.sh` | **New**, modeled on `hw2_bundle.sh`/`hw3_bundle.sh`, not yet pushed/pulled onto the robot. Packs the newest `~/hw4_runs/logs/*/` folder plus the newest `~/hw2_runs/run_*.csv` (closed_loop_follower's CSV output path is unchanged from HW2) into `~/hw4_runs/bundle_<time>.tgz` and prints the `scp` command, same pattern as before. |
-| Robot runs | **First attempt failed.** `./hw4_tmux.sh safety` was run from the start X; the robot rotated in place and never drove, then the run stopped itself. See "Current blocker" below. |
-| Report (`report_hw4/`) | Figures directory created by `planners.py`; the report document itself is not started. |
+| Robot runs | **Both done and successful.** `./hw4_tmux.sh safety` and `./hw4_tmux.sh time` were each run once from the start X on 25 Nov 2026, after the camera fix below. Both reached their goal waypoint, 0 rejections, steady 10 fps camera/apriltag throughout. See "Robot runs: results" below for the numbers. |
+| Report (`report_hw4/`) | `report_hw4/REPORT_PREP.md` (committed `417d7fe`) holds everything gathered so far — arena/landmark tables, both planner algorithms in near report-ready prose, a results table comparing the two runs, and an explicit "what's still needed" list (copied into this handoff below). All 4 figures exist in `report_hw4/figures/`: `safety_plan.png`, `time_plan.png` (planned paths) and the new `safety_run_trajectory.png`, `time_run_trajectory.png` (actual driven trajectories). **The report document itself is not started.** |
 | Video / code zip | Not done. |
+| Uncommitted deletions | The working tree has 10 files deleted but not yet committed: `ground_truth_hw3.txt`, `hw2_bundle.sh`, `hw2_tmux.sh`, `hw3_bundle.sh`, `hw3_tmux.sh`, `landmarks.txt`, `path_hw3_octagon.txt`, `path_hw3_square.txt`, `waypoints.txt`, `waypoints_hw2.txt`. **The user confirmed these deletions are intentional** (cleanup of old HW2/HW3-specific files now superseded by HW4's own `hw4_*`/`landmarks_hw4.txt` equivalents), but did not ask to commit them — they're still sitting in `git status` as pending deletions. Ask the user before committing them, since the new session won't have this conversation's confirmation. |
 
-## Current blocker: `./hw4_tmux.sh safety` rotated in place and stopped without driving
-This is almost certainly `closed_loop_follower`'s own `search()`/`NoTagError` path, not a crash:
-`go_to()` only drives after a tag fix; with none at the start it calls `search()`, which turns
-toward each map-predicted tag and then sweeps a full 360° in `SEARCH_STEP` (40°) pieces, re-looking
-after each turn. "Kept rotating and the run stopped" matches a **full sweep finding no usable tag**,
-which raises `NoTagError` and halts the motors — see `robot_control/closed_loop_follower.py`
-`search()`/`NoNoTagError` and the final `except NoTagError` block in `run()`.
+## Camera lockup bug (found and fixed, 25 Nov 2026) — keep this runbook, it can recur
+The first robot run (`./hw4_tmux.sh safety`) rotated in place for a full 360° sweep and stopped
+with `NoTagError`. Diagnosis from the bundled `follower.log`/`camera.log` (see conversation
+history for the full trace) found the real cause was **not** a tag/config/placement issue, but
+the camera never producing frames at all (0.0 fps the whole run): `robot_vision_camera_node`'s
+GStreamer pipeline failed with `Unable to set the pipeline to the playing state`, because a
+leftover `robot_vision_camera_node` process from a prior run was still holding `/dev/video0` open
+(`v4l2-ctl --list-devices` showed `Failed to open /dev/video0: Operation already in progress`).
 
-Geometrically the two nearest tags (0 at (12in,0in) facing N, 7 at (0in,12in) facing E) **should**
-both be inside the robot's detection cone from the (16in,16in) start — range ~0.43 m (above the
-0.30 m minimum) and within the required ~60° view-angle of each tag's face, by hand calculation
-against `localization.tag_view_turns`'s formula. So a full sweep finding nothing points at one of:
-1. **`/detections` not actually publishing** — check the apriltag pane's own console output in
-   the bundle (`follower.log`'s "Camera X fps, apriltag Y fps" line logged right after start; if
-   apriltag fps is ~0, the node isn't processing frames or crashed after the config edit).
-2. **`apriltag_ros` not rebuilt** after the `git pull` — `tags_36h11.yaml` changed (ids 8-11
-   added); if only `robot_control` was rebuilt, re-check this actually ran:
-   `colcon build --packages-select apriltag_ros robot_control` on the robot before launching.
-3. **Every sighting is being gated out as "rejected"** rather than there being no sighting at all
-   — look for `tag 0 (... frames): rejected (...)` / `tag 7 (...): rejected (...)` lines in
-   `follower.log`; a rejection (as opposed to silence) would point at a bad `landmarks_hw4.txt`
-   entry or the robot not actually being on/facing the marked start X, not a camera/config issue.
-4. Camera/mounting: tags 0-7 moved much closer to their walls' corners than HW3's quarter-points:
-   confirm they're still at the same lens height and not tilted/occluded by the new corner mounts.
+**Root cause:** the hardware camera service (`cam-server`, a Qualcomm system daemon on the
+RubikPi, separate from any ROS node) needs a clean session close. Killing the stuck ROS node
+with `kill -9` or launching a new camera node too soon after a kill can leave `cam-server` in a
+state where a new session either gets throttled to ~2 fps (observed once) or fails outright with
+`cam-server: StartCamera: Can't start Camera!!` (observed on a second attempt, even after a full
+reboot). A plain reboot alone did **not** reliably fix it on its own — the fix that actually
+worked was waiting ~10 s between killing the old camera process and starting a new one.
 
-**Next steps for the new session**
-1. On the robot: `git pull` (to get `hw4_bundle.sh`, not yet present there), then
-   `~/ros2_ws/src/rubikpi_ros2/hw4_bundle.sh` right after the failed run (don't start a new run
-   first, or the "newest" log folder/CSV picked up will be the wrong one). Run the `scp` command
-   it prints to pull the bundle into `runs/` on the Mac, then open `follower.log` from it — that
-   log alone should say whether tags were seen-and-rejected vs. never seen, and the apriltag fps.
-2. Fix whatever the log points to (likely one of the 4 hypotheses above), confirm tags 8-11 (and
-   ideally all 12) detect cleanly with `ros2 topic echo /detections` before re-attempting a run.
-3. Re-run `./hw4_tmux.sh safety` then `./hw4_tmux.sh time` from the start X, filming each, measuring
-   the true stop position with a tape.
-4. Plot each run's CSV with `tools/plot_trajectory.py --waypoints waypoints_hw4_<mode>.txt --landmarks landmarks_hw4.txt`.
-5. Write the report (architecture, both representations/algorithms with motivation, the 4 figures,
-   measured error, video links) and build the code zip (same recipe as HW2/HW3).
+**Runbook — run on the robot whenever the camera fails to produce frames:**
+1. `ps aux | grep robot_vision_camera` — find any leftover `robot_vision_camera_node` PID.
+2. `kill <pid>` (plain SIGTERM, not `-9`, so `cam-server` releases the session cleanly).
+3. `ps aux | grep robot_vision_camera` again — confirm it's actually gone.
+4. `sleep 10` — let `cam-server` release the hardware session.
+5. `v4l2-ctl --list-devices` — confirm no `Operation already in progress` error.
+6. Sanity-check before the real run: `ros2 launch robot_vision_camera robot_vision_camera.launch.py image_rectify:=true &` then `sleep 5 && ros2 topic hz /camera/image_raw` for ~15 s — expect ~10 fps, not ~2.
+7. Stop the test cleanly (Ctrl-C the `hz` check, then `kill %1`), `sleep 10` again, then launch the real `./hw4_tmux.sh <mode>`.
+
+If this recurs and the wait doesn't fix it, the next thing to check is whether `cam-server`
+itself (not just the ROS node) can be restarted as a system service.
+
+## Robot runs: results (both from the same start pose (0.4064, 0.4064, 45°), goal (2.032, 2.032, 45°))
+
+| | Safety run | Time run |
+|---|---|---|
+| Log bundle (Mac, gitignored) | `runs/bundle_safety_20261125_033650.tgz` | `runs/bundle_20261125_034145.tgz` |
+| Run CSV | `run_20261125_033706.csv` | `run_20261125_034007.csv` |
+| Goal estimate vs. planned (2.032, 2.032, 45°) | (2.014, 2.070, 45°) — 4.3 cm estimated error | (2.015, 2.024, 45°) — 1.9 cm estimated error |
+| Distance driven | 2.88 m | **2.63 m** (shorter, as expected of the min-distance planner) |
+| Total turning | 233° | 255° |
+| Wall-clock time | 53 s | 53 s (not faster despite being shorter — see below) |
+| Search sweeps needed | 1 | 3 |
+
+**Reportable finding:** the time run drove a genuinely shorter path but took the same wall-clock
+time as the safety run, because its tighter route past the obstacle corner produced worse
+tag-view geometry at a couple of stops, forcing 3 search sweeps (vs. 1). Under this stop-and-go
+controller, per-stop sensing/search overhead dominates total time, not raw path length — this is
+a real result worth a sentence in the report's discussion, not a run failure. Full detail,
+per-tag usage counts, and the planner algorithm write-ups are in `report_hw4/REPORT_PREP.md`.
+
+## What's still needed before the HW4 report is complete
+1. **Measure the true stop positions with a tape** for both runs (goal waypoint especially) —
+   everything above is the filter's own *estimated* error, not measured ground truth.
+2. **Video**: film the robot driving both paths. Check with the user whether the 25 Nov runs
+   above were filmed; if not, re-run once more while filming (the setup now works reliably).
+3. **Write the report document itself** — not started. `report_hw4/REPORT_PREP.md` has the
+   architecture description, both planner algorithms (near report-ready prose), the results
+   table, and the distance-vs-time discussion point, ready to turn into the actual report.
+4. **Code zip**: same recipe as HW2/HW3 (`git archive` the implementation folders + `tools/`,
+   strip comments/docstrings from own Python files, add the final PDF, exclude `__pycache__`).
 
 ## HW3 (reference; its own deadline already passed 13 Nov 2026)
 

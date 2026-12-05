@@ -1,0 +1,22 @@
+# HW5 landmark map: id, x (m), y (m), facing_deg, measured with a tape in the ARENA frame
+# (origin bottom-left corner of the 8 ft square, +x along the bottom edge, +y up the left edge).
+# Read by robot_control.localization.load_landmarks. The robot IS given this map (known-map
+# localization, not SLAM): measure it carefully before driving.
+#
+# Reuses the same 12 physical AprilTags already printed for HW4 (ids 0-11, 36h11, 0.1435 m;
+# apriltag_ros/cfg/tags_36h11.yaml needs no change), repositioned 3 per wall, quartering each
+# 8 ft (2.4384 m) wall into 4 equal 2 ft (0.6096 m) segments -- so every gap (corner-to-tag,
+# tag-to-tag, tag-to-corner) is the same 2 ft -- each facing inward.
+# PLANNED positions below -- remeasure once taped down.
+0, 0.6096, 0.0000, 90       # bottom wall, 2 ft mark
+1, 1.2192, 0.0000, 90       # bottom wall, 4 ft (center) mark
+2, 1.8288, 0.0000, 90       # bottom wall, 6 ft mark
+3, 2.4384, 0.6096, 180      # right wall, 2 ft mark
+4, 2.4384, 1.2192, 180      # right wall, 4 ft (center) mark
+5, 2.4384, 1.8288, 180      # right wall, 6 ft mark
+6, 1.8288, 2.4384, 270      # top wall, 6 ft mark (reading right-to-left)
+7, 1.2192, 2.4384, 270      # top wall, 4 ft (center) mark
+8, 0.6096, 2.4384, 270      # top wall, 2 ft mark
+9, 0.0000, 1.8288, 0        # left wall, 6 ft mark (reading top-to-bottom)
+10, 0.0000, 1.2192, 0       # left wall, 4 ft (center) mark
+11, 0.0000, 0.6096, 0       # left wall, 2 ft mark
