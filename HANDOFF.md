@@ -60,11 +60,35 @@ lane row sits as far into mid-arena no-tag territory as the old waypoint 4→5 l
 data-file change** — `git pull` on the robot is enough, no `colcon build` needed (waypoints are
 read from a plain file at runtime).
 
+### Robot run 2 (5 Dec 2026): failed, caused by the mitigation itself — fixed, not yet re-run
+`./hw5_tmux.sh` run right after the mitigation above, from the same start (0.35, 0.35, 0°), now
+with the 13-waypoint plan. Bundle `runs/bundle_20261205_221415.tgz` (log folder
+`logs/20261205_221240/`, CSV `run_20261205_221251.csv`), on the Mac under `runs/` (gitignored).
+**User's report: it rotated in place at the start, then drove straight into the wall at tag 11.**
+
+**Root cause, confirmed from the CSV and `follower.log`:** `hw5_tmux.sh` still hardcoded
+`boundary_margin:=0.35`, unchanged from before the mitigation, while `coverage_planner.py` had
+just been tightened to `--margin 0.3`. That makes the follower's own "too close to a wall" radius
+(0.35 m) *wider* than the planner's safety margin (0.3 m) — so the planner's own start pose
+(0.35, 0.35) and waypoint 1 (0.3, 0.3) sit inside the follower's boundary-avoid zone. The CSV
+shows the robot landing on each of those points and immediately re-triggering `boundary_avoid`
+(turn ~45° toward centre, back off), over and over, with long stretches of 40° search sweeps and
+zero tag fixes (pure dead-reckoning) while it fights its own plan. Heading drifted freely during
+that, and the log cuts off mid-drive on a 45° dead-reckoned heading with no further tag fix —
+consistent with it drifting into the left wall near tag 11 rather than following the plan.
+
+**Fix applied:** lowered `boundary_margin` in `hw5_tmux.sh` to **0.25 m** (must stay strictly
+below the planner's `--margin`, not above it) and added a comment there calling that out so it
+isn't missed again if the planner's margin changes. **Pure Mac-side script edit — `git pull` on
+the robot is enough, no rebuild.** Not yet re-run.
+
 **Next steps for the new session (in order):**
-1. **Re-run `./hw5_tmux.sh` from the same start pose, this time filming it** (the user didn't
-   record run 1 and wants a kept take). Camera is confirmed healthy, no lockup runbook needed
-   going in.
-2. **Bundle + diagnose the new run** the same way as run 1 (`./hw5_bundle.sh` on the robot, scp to
+1. **Re-run `./hw5_tmux.sh` from the same start pose, this time filming it** (neither run 1 nor
+   run 2 was filmed, and the user wants a kept take). Camera is confirmed healthy, no lockup
+   runbook needed going in. Watch the first 30s closely for repeated `boundary_avoid` logging at
+   the same point — if the margin/boundary_margin relationship is still off, stop early rather
+   than letting it run into a wall again.
+2. **Bundle + diagnose the new run** the same way as runs 1-2 (`./hw5_bundle.sh` on the robot, scp to
    `runs/`, extract, `grep` the follower log for `=== reached`/`search:`/`boundary`/`Done`, and
    `tools/.venv/bin/python tools/plot_trajectory.py <csv> --waypoints waypoints_hw5_coverage.txt
    --landmarks landmarks_hw5.txt` for the trajectory plot) before deciding it's good enough to

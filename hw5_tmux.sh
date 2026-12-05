@@ -6,13 +6,16 @@
 # The follower runs with the HW5 virtual-boundary params on (arena_size/boundary_margin), so it
 # turns back toward the centre and drives inward instead of driving a step whenever the fused
 # pose estimate comes within boundary_margin of a wall.
+# boundary_margin MUST stay strictly below coverage_planner.py's --margin (currently 0.3 m), or
+# the planner's own start/waypoints fall inside the "too close to a wall" zone and the follower
+# fights its own plan forever (see run bundle_20261205_221415.tgz).
 # Every pane is also saved to ~/hw5_runs/logs/<start time>/{camera,apriltag,motor,follower}.log;
 # the follower's own CSV goes to ~/hw2_runs/run_<time>.csv (plot with tools/plot_trajectory.py
 # --waypoints waypoints_hw5_coverage.txt --landmarks landmarks_hw5.txt).
 # Ctrl-b + arrow keys moves between panes, Ctrl-b d detaches, `tmux kill-session -t hw5` stops all.
 ROOT=~/ros2_ws/src/rubikpi_ros2
 ARGS="-p waypoints_file:=$ROOT/waypoints_hw5_coverage.txt -p landmarks_file:=$ROOT/landmarks_hw5.txt"
-ARGS="$ARGS -p arena_size:=2.4384 -p boundary_margin:=0.35"
+ARGS="$ARGS -p arena_size:=2.4384 -p boundary_margin:=0.25"
 LOGS=~/hw5_runs/logs/$(date +%Y%m%d_%H%M%S)
 mkdir -p "$LOGS"
 S="source ~/ros2_ws/install/setup.bash && export PYTHONUNBUFFERED=1 RCUTILS_COLORIZED_OUTPUT=0"
