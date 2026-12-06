@@ -60,7 +60,7 @@ lane row sits as far into mid-arena no-tag territory as the old waypoint 4→5 l
 data-file change** — `git pull` on the robot is enough, no `colcon build` needed (waypoints are
 read from a plain file at runtime).
 
-### Robot run 2 (5 Dec 2026): failed, caused by the mitigation itself — fixed, not yet re-run
+### Robot run 2 (5 Dec 2026): failed on a boundary_margin/planner --margin mismatch — fixed, re-run gave run 3
 `./hw5_tmux.sh` run right after the mitigation above, from the same start (0.35, 0.35, 0°), now
 with the 13-waypoint plan. Bundle `runs/bundle_20261205_221415.tgz` (log folder
 `logs/20261205_221240/`, CSV `run_20261205_221251.csv`), on the Mac under `runs/` (gitignored).
@@ -82,13 +82,65 @@ below the planner's `--margin`, not above it) and added a comment there calling 
 isn't missed again if the planner's margin changes. **Pure Mac-side script edit — `git pull` on
 the robot is enough, no rebuild.** Not yet re-run.
 
+### Robot run 3 (5 Dec 2026): failed on a different, pre-existing problem — margin reverted, not yet re-run
+`./hw5_tmux.sh` run right after the `boundary_margin` fix above, same start (0.35, 0.35, 0°), still
+the margin-0.3/lane-spacing-0.35 13-waypoint plan. Bundle `runs/bundle_20261205_223340.tgz` (log
+folder `logs/20261205_223148/`, CSV `run_20261205_223205.csv`), on the Mac under `runs/`
+(gitignored). **User's report: it rotated at the start, moved fine toward tag 3, then stopped near
+tag 3, rotated a few times, and ended the run.** No more boundary-avoid thrashing — that part of
+the fix worked.
+
+**Root cause, confirmed from the log + a bearing calculation:** the robot drove straight (heading
+≈0°, no turn needed since it was pointed right at the waypoint) along tag 3's wall toward waypoint
+1 (2.1384, 0.3) using tag 3 fixes the whole way (r shrinking 2.25 m → 0.84 m). The last successful
+fix was at (1.681, 0.298): tag 3's bearing *relative to the robot's heading* there is ~22°. One
+more planned 25 cm drive took it to (1.931, 0.291) — relative bearing to tag 3 now ~34°, past the
+camera's usable field of view (the code's own model caps a tag's obliqueness at `VIEW_MAX_ANGLE`
+60° but the tag also has to land within roughly the ±25-32° half-FOV the camera actually sees;
+nothing currently re-aims toward a tag just to keep it centred while driving straight at a goal
+heading). Tag 3 dropped out, `search()` tried turning onto tag 3 again and then tag 6, found
+nothing either time (likely the same close-range/oblique problem, since tag 3 was now only ~0.5 m
+away — `VIEW_MIN_RANGE` is 0.30 m, so this is already close to where the view model itself breaks
+down), then fell into a full blind sweep. During that sweep real tags (10, 11, 7, 8, 11 again) were
+seen but **rejected by the localization heading gate** (`rejected (heading off by 69/72/-170/-168/
+-136 deg)`) because 9 consecutive 40° blind turns let the dead-reckoned heading drift far more than
+the filter's own turn-noise model expected — this is the **same turn-calibration-drift failure
+mode already documented in HW3/HW4's history below** (actual turns run anywhere from 0.56× to
+1.48× commanded between sessions), not a new bug. The full sweep found nothing usable and the
+follower stopped itself cleanly via the existing `NoTagError` safety stop (no crash, no runaway).
+
+**This is a corner/geometry problem specific to margin 0.3, not the lane-spacing change.** Replaying
+the numbers for the *old, already-working* waypoint position (2.0884, 0.35) — i.e. the proven
+margin-0.35 corner — gives a visibly smaller final approach bearing, and run 1 (which used that
+margin) got through this same corner via a search recovery, while run 3 (margin 0.3) could not
+recover at all.
+
+**Mitigation applied:** reverted the planner `--margin` back to **0.35** (restores the
+proven-working corner clearance) while **keeping `--lane-spacing 0.35`** (the original mid-arena
+fix this session's work started from is still in effect). Re-ran `tools/coverage_planner.py --start
+0.35 0.35 0 --margin 0.35 --lane-spacing 0.35`, rewriting `waypoints_hw5_coverage.txt` to **5 lanes
+/ 10 waypoints / 10.43 m** (waypoint 1 is now (2.0884, 0.35), exactly the corner run 1 already
+proved out) and `report_hw5/figures/coverage_plan.png`. `boundary_margin` in `hw5_tmux.sh` stays at
+0.25 m (already strictly below 0.35, no change needed). **Pure data-file change — `git pull` on the
+robot is enough, no rebuild.** Not yet re-run.
+
+**Known residual risk, not fixed today (same class of bug as the HW3/HW4 turn-drift issue, already
+documented, out of scope to fix under tonight's deadline):** the follower only turns to aim at the
+*waypoint*, never to keep a corner tag centred while driving straight at it, so any near-corner
+approach can still graze the edge of a tag's usable view. Run 1 already showed this *can* still
+happen even at margin 0.35 (it had one dropout there too) but recovers via search when a second
+tag is nearby; margin 0.3 removed that margin of safety. If run 4 fails at the same corner again,
+the next lever is either enlarging `VIEW_MIN_RANGE`'s neighborhood of candidate tags in `search()`,
+or making `next_motion()` bias heading toward the tag last used (not just the waypoint) during the
+final approach — a real code change, not a parameter tweak.
+
 **Next steps for the new session (in order):**
-1. **Re-run `./hw5_tmux.sh` from the same start pose, this time filming it** (neither run 1 nor
-   run 2 was filmed, and the user wants a kept take). Camera is confirmed healthy, no lockup
-   runbook needed going in. Watch the first 30s closely for repeated `boundary_avoid` logging at
-   the same point — if the margin/boundary_margin relationship is still off, stop early rather
-   than letting it run into a wall again.
-2. **Bundle + diagnose the new run** the same way as runs 1-2 (`./hw5_bundle.sh` on the robot, scp to
+1. **Re-run `./hw5_tmux.sh` from the same start pose, this time filming it** (none of runs 1-3 was
+   filmed, and the user wants a kept take). Camera is confirmed healthy, no lockup runbook needed
+   going in. Watch the first waypoint (near tag 3's wall) closely — if it stalls/searches there
+   again, that's the known residual risk above, not a new bug; stop and reassess rather than
+   letting it run indefinitely.
+2. **Bundle + diagnose the new run** the same way as runs 1-3 (`./hw5_bundle.sh` on the robot, scp to
    `runs/`, extract, `grep` the follower log for `=== reached`/`search:`/`boundary`/`Done`, and
    `tools/.venv/bin/python tools/plot_trajectory.py <csv> --waypoints waypoints_hw5_coverage.txt
    --landmarks landmarks_hw5.txt` for the trajectory plot) before deciding it's good enough to
@@ -97,7 +149,7 @@ the robot is enough, no rebuild.** Not yet re-run.
    trajectory plot into `report_hw5/figures/coverage_run_trajectory.png`, fill in
    `report_hw5/REPORT_PREP.md`'s results table, write the report document and control-flow diagram,
    and build the code zip (same recipe as HW2-4).
-4. **Deadline is Sun 6 Dec 2026, before midnight** — one day away from this handoff's timestamp.
+4. **Deadline is Sun 6 Dec 2026, before midnight** — this handoff's timestamp is the same day.
 
 ## HW4 (reference; path planning: max-safety vs. min-time)
 
