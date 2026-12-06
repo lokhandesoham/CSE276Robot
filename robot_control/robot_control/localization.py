@@ -12,7 +12,11 @@ Frames:
 
 Noise handling (a small Kalman filter with x, y and theta treated as independent):
     predict  every motion adds variance: drives grow the position variance, turns grow
-             the heading variance (HW1 turns repeat to about +-5 deg).
+             the heading variance. Turn repeatability is NOT +-5 deg within one session:
+             HW3/HW4 measured the same turn command giving 0.56x-1.48x the commanded angle
+             session to session (wheel slip / battery / floor friction), hence
+             TURN_STD_FRACTION below matching their calibrated 0.35, not HW2's optimistic
+             0.06 (see HANDOFF.md, run 4's diagnosis, for the run that exposed this).
     correct  at each stop the camera's sightings of each tag over ~1 s are reduced to
              their median (rejects single-frame outliers, e.g. PnP pose flips), then fused
              with the prediction weighted by the variances. The measurement variance grows
@@ -39,7 +43,9 @@ POSITION_STD_PER_M = 0.02
 # Motion noise (1 sigma) added by each motion
 DRIVE_STD_PER_M = 0.05                  # along-track, HW1 drives were within ~2 cm per meter
 DRIVE_HEADING_STD = math.radians(1.5)   # heading drift during a drive
-TURN_STD_FRACTION = 0.06                # +-5 deg on a 90 deg turn
+TURN_STD_FRACTION = 0.35                # matches HW3/HW4's calibrated turn-gain variability
+                                         # for this robot (was 0.06, i.e. +-5 deg on a 90 deg
+                                         # turn -- far tighter than real session-to-session drift)
 TURN_STD_BASE = math.radians(1.0)
 
 # Gates: sightings further than GATE_SIGMAS sigma (and the minimum) from the prediction are dropped
