@@ -1,0 +1,296 @@
+[INFO] [1796521211.809374204] [closed_loop_follower_node]: closed_loop_follower v4: drives only right after a tag sighting, turns over 90 deg split
+[INFO] [1796521211.810284216] [closed_loop_follower_node]: Waypoints: [(0.35, 0.35, 0.0), (2.0884, 0.35, 0.0), (2.0884, 0.9295, 1.5708), (0.35, 0.9295, 3.1416), (0.35, 1.5089, 1.5708), (2.0884, 1.5089, 0.0), (2.0884, 2.0884, 1.5708), (0.35, 2.0884, 3.1416)]
+[INFO] [1796521211.811177979] [closed_loop_follower_node]: Landmarks: tag 0 at (0.6096, 0.0) facing 90 deg, tag 1 at (1.2192, 0.0) facing 90 deg, tag 2 at (1.8288, 0.0) facing 90 deg, tag 3 at (2.4384, 0.6096) facing 180 deg, tag 4 at (2.4384, 1.2192) facing 180 deg, tag 5 at (2.4384, 1.8288) facing 180 deg, tag 6 at (1.8288, 2.4384) facing 270 deg, tag 7 at (1.2192, 2.4384) facing 270 deg, tag 8 at (0.6096, 2.4384) facing 270 deg, tag 9 at (0.0, 1.8288) facing 0 deg, tag 10 at (0.0, 1.2192) facing 0 deg, tag 11 at (0.0, 0.6096) facing 0 deg
+[INFO] [1796521211.811977319] [closed_loop_follower_node]: Start pose (0.35, 0.35, 0.0): turning centre on the mark
+[INFO] [1796521211.813173204] [closed_loop_follower_node]: Waiting for motor_control to subscribe to motor_commands...
+[INFO] [1796521211.814100924] [closed_loop_follower_node]: Starting in 3...
+[INFO] [1796521212.823343551] [closed_loop_follower_node]: Starting in 2...
+[INFO] [1796521213.829128838] [closed_loop_follower_node]: Starting in 1...
+[INFO] [1796521216.850151416] [closed_loop_follower_node]: Camera 10.5 fps, apriltag 10.5 fps
+[INFO] [1796521216.853555381] [closed_loop_follower_node]: Start
+[INFO] [1796521217.662191692] [closed_loop_follower_node]:    tag 3 (7 frames): used (r=2.25 m, meas=(0.197, 0.389, -12.1 deg))
+[INFO] [1796521217.666678423] [closed_loop_follower_node]:    tag 4 (7 frames): used (r=2.35 m, meas=(0.251, 0.362, 3.8 deg))
+[INFO] [1796521217.669688655] [closed_loop_follower_node]:    pose (+0.340, +0.352,   -0.4 deg) std 1.9 cm / 1.9 deg
+[INFO] [1796521217.672861693] [closed_loop_follower_node]: === waypoint 1: (2.0884, 0.35, 0.0)
+[INFO] [1796521217.675053785] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 175 cm away)
+[INFO] [1796521220.445214383] [closed_loop_follower_node]:    tag 3 (9 frames): used (r=2.00 m, meas=(0.442, 0.451, -12.6 deg))
+[INFO] [1796521220.448022594] [closed_loop_follower_node]:    tag 4 (9 frames): used (r=2.12 m, meas=(0.475, 0.418, 3.8 deg))
+[INFO] [1796521220.450954861] [closed_loop_follower_node]:    pose (+0.575, +0.360,   -1.1 deg) std 2.3 cm / 2.2 deg
+[INFO] [1796521220.453175493] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 151 cm away)
+[INFO] [1796521223.218958380] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=1.76 m, meas=(0.684, 0.470, -0.5 deg))
+[INFO] [1796521223.223420737] [closed_loop_follower_node]:    tag 4 (8 frames): used (r=1.90 m, meas=(0.711, 0.437, 3.9 deg))
+[INFO] [1796521223.227647999] [closed_loop_follower_node]:    pose (+0.805, +0.371,   -0.5 deg) std 2.6 cm / 2.4 deg
+[INFO] [1796521223.231894324] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 128 cm away)
+[INFO] [1796521226.004127566] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=1.51 m, meas=(0.931, 0.477, 0.0 deg))
+[INFO] [1796521226.006404550] [closed_loop_follower_node]:    pose (+1.039, +0.382,   -0.4 deg) std 2.8 cm / 2.6 deg
+[INFO] [1796521226.010644729] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 105 cm away)
+[INFO] [1796521228.775038536] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=1.27 m, meas=(1.177, 0.496, 1.1 deg))
+[INFO] [1796521228.778673221] [closed_loop_follower_node]:    pose (+1.268, +0.402,   -0.1 deg) std 3.0 cm / 2.7 deg
+[INFO] [1796521228.783707219] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 82 cm away)
+[INFO] [1796521231.556925808] [closed_loop_follower_node]:    tag 3 (7 frames): used (r=1.01 m, meas=(1.429, 0.520, 2.3 deg))
+[INFO] [1796521231.560962819] [closed_loop_follower_node]:    pose (+1.493, +0.435,   +0.5 deg) std 2.9 cm / 2.6 deg
+[INFO] [1796521231.565306795] [closed_loop_follower_node]:  turn -8.6 deg  (waypoint 60 cm away)
+[INFO] [1796521233.544300216] [closed_loop_follower_node]:    tag 3 (9 frames): used (r=1.01 m, meas=(1.442, 0.446, -9.8 deg))
+[INFO] [1796521233.548768510] [closed_loop_follower_node]:    pose (+1.485, +0.436,   -8.9 deg) std 2.7 cm / 3.5 deg
+[INFO] [1796521233.552753752] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 61 cm away)
+[INFO] [1796521236.307415863] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=0.77 m, meas=(1.689, 0.414, -5.6 deg))
+[INFO] [1796521236.311057735] [closed_loop_follower_node]:    pose (+1.717, +0.403,   -7.5 deg) std 2.7 cm / 2.8 deg
+[INFO] [1796521236.314385298] [closed_loop_follower_node]:  drive +37.5 cm  (waypoint 37 cm away)
+[INFO] [1796521239.558117103] [closed_loop_follower_node]:    pose (+2.089, +0.355,   -7.5 deg) std 3.8 cm / 3.2 deg  (no tag, dead reckoning; camera 7 frames, apriltag 7 frames)
+[INFO] [1796521239.560245447] [closed_loop_follower_node]:  face: turn +7.5 deg to the waypoint heading
+[INFO] [1796521241.541396869] [closed_loop_follower_node]:    pose (+2.089, +0.355,   +0.0 deg) std 3.8 cm / 4.8 deg  (no tag, dead reckoning; camera 8 frames, apriltag 7 frames)
+[INFO] [1796521241.548005695] [closed_loop_follower_node]: === reached waypoint 1: estimate (+2.089, +0.355, +0.0 deg), estimated error 0.5 cm, +0.0 deg
+[INFO] [1796521241.552649503] [closed_loop_follower_node]: === waypoint 2: (2.0884, 0.9295, 1.5708)
+[INFO] [1796521241.558727258] [closed_loop_follower_node]:  turn +90.1 deg  (waypoint 57 cm away)
+[INFO] [1796521244.601089440] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=2.59 m, meas=(2.009, 0.264, 151.0 deg))
+[INFO] [1796521244.603344029] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=2.55 m, meas=(1.978, 0.213, 142.4 deg))
+[INFO] [1796521244.605748560] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=2.24 m, meas=(2.048, 0.300, 150.4 deg))
+[INFO] [1796521244.607895133] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=2.08 m, meas=(2.075, 0.417, 157.7 deg))
+[INFO] [1796521244.610143837] [closed_loop_follower_node]:    pose (+2.085, +0.353, +149.8 deg) std 3.6 cm / 4.5 deg
+[INFO] [1796521244.612399520] [closed_loop_follower_node]:  turn -60.2 deg  (waypoint 58 cm away)
+[INFO] [1796521247.092528373] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=2.11 m, meas=(2.423, 0.411, 89.6 deg))
+[INFO] [1796521247.100953006] [closed_loop_follower_node]:    pose (+2.090, +0.354,  +89.7 deg) std 3.6 cm / 7.8 deg
+[INFO] [1796521247.105179749] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 58 cm away)
+[INFO] [1796521249.873029547] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=1.89 m, meas=(2.406, 0.636, 90.3 deg))
+[INFO] [1796521249.875241534] [closed_loop_follower_node]:    pose (+2.113, +0.606,  +90.0 deg) std 4.9 cm / 5.5 deg
+[INFO] [1796521249.878485351] [closed_loop_follower_node]:  drive +32.3 cm  (waypoint 32 cm away)
+[INFO] [1796521252.929550265] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=1.59 m, meas=(2.383, 0.948, 92.0 deg))
+[INFO] [1796521252.932500709] [closed_loop_follower_node]:    pose (+2.162, +0.933,  +90.8 deg) std 5.5 cm / 4.4 deg
+[INFO] [1796521252.935818013] [closed_loop_follower_node]: === reached waypoint 2: estimate (+2.162, +0.933, +90.8 deg), estimated error 7.4 cm, -0.8 deg
+[INFO] [1796521252.938665545] [closed_loop_follower_node]: === waypoint 3: (0.35, 0.9295, 3.1416)
+[INFO] [1796521252.940825920] [closed_loop_follower_node]:  turn +89.3 deg  (waypoint 181 cm away)
+[INFO] [1796521255.977668346] [closed_loop_follower_node]:    tag 0 (7 frames): used (r=1.73 m, meas=(2.180, 0.716, -153.6 deg))
+[INFO] [1796521255.980102719] [closed_loop_follower_node]:    tag 11 (7 frames): used (r=2.12 m, meas=(2.114, 0.801, -143.4 deg))
+[INFO] [1796521255.982400848] [closed_loop_follower_node]:    pose (+2.160, +0.912, -150.1 deg) std 5.1 cm / 5.4 deg
+[INFO] [1796521255.988945824] [closed_loop_follower_node]:  turn -30.5 deg  (waypoint 181 cm away)
+[INFO] [1796521258.185261463] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=2.32 m, meas=(2.066, 0.782, 169.4 deg))
+[INFO] [1796521258.188193315] [closed_loop_follower_node]:    tag 10 (7 frames): used (r=2.12 m, meas=(2.089, 0.847, 176.2 deg))
+[INFO] [1796521258.190803774] [closed_loop_follower_node]:    tag 11 (7 frames): used (r=2.12 m, meas=(2.096, 0.908, 179.8 deg))
+[INFO] [1796521258.193087998] [closed_loop_follower_node]:    pose (+2.150, +0.906, +175.9 deg) std 4.7 cm / 4.6 deg
+[INFO] [1796521258.195107545] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 180 cm away)
+[INFO] [1796521260.967382380] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=2.08 m, meas=(1.810, 0.809, 171.6 deg))
+[INFO] [1796521260.972403620] [closed_loop_follower_node]:    tag 10 (7 frames): used (r=1.87 m, meas=(1.833, 0.842, 178.2 deg))
+[INFO] [1796521260.976227516] [closed_loop_follower_node]:    tag 11 (7 frames): used (r=1.87 m, meas=(1.846, 0.881, -177.9 deg))
+[INFO] [1796521260.978653817] [closed_loop_follower_node]:    pose (+1.879, +0.900, +176.8 deg) std 4.4 cm / 3.3 deg
+[INFO] [1796521260.982118197] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 153 cm away)
+[INFO] [1796521263.746008819] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=1.85 m, meas=(1.571, 0.844, 173.9 deg))
+[INFO] [1796521263.747921340] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=1.63 m, meas=(1.587, 0.867, 179.2 deg))
+[INFO] [1796521263.749678191] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=1.62 m, meas=(1.596, 0.892, -177.3 deg))
+[INFO] [1796521263.751265257] [closed_loop_follower_node]:    pose (+1.611, +0.896, +177.7 deg) std 3.6 cm / 2.7 deg
+[INFO] [1796521263.752704986] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 126 cm away)
+[INFO] [1796521266.525192164] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=1.38 m, meas=(1.346, 0.900, 180.0 deg))
+[INFO] [1796521266.529471353] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=1.38 m, meas=(1.342, 0.918, -176.9 deg))
+[INFO] [1796521266.532323989] [closed_loop_follower_node]:    pose (+1.355, +0.908, +179.0 deg) std 3.2 cm / 2.5 deg
+[INFO] [1796521266.538267741] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 101 cm away)
+[INFO] [1796521269.307769687] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=1.14 m, meas=(1.102, 0.923, -179.4 deg))
+[INFO] [1796521269.312768532] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=1.13 m, meas=(1.087, 0.935, -176.4 deg))
+[INFO] [1796521269.315651949] [closed_loop_follower_node]:    pose (+1.100, +0.919, -179.8 deg) std 2.7 cm / 2.3 deg
+[INFO] [1796521269.318208660] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 75 cm away)
+[INFO] [1796521272.089550059] [closed_loop_follower_node]:    tag 10 (9 frames): used (r=0.90 m, meas=(0.856, 0.931, -178.8 deg))
+[INFO] [1796521272.091693924] [closed_loop_follower_node]:    tag 11 (9 frames): used (r=0.90 m, meas=(0.835, 0.940, -175.4 deg))
+[INFO] [1796521272.094231002] [closed_loop_follower_node]:    pose (+0.848, +0.927, -178.7 deg) std 2.2 cm / 2.1 deg
+[INFO] [1796521272.096853388] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 50 cm away)
+[INFO] [1796521274.875055220] [closed_loop_follower_node]:    pose (+0.598, +0.922, -178.7 deg) std 2.7 cm / 2.6 deg  (no tag, dead reckoning; camera 7 frames, apriltag 7 frames)
+[INFO] [1796521274.882093821] [closed_loop_follower_node]:  no tag at this stop: searching before driving
+[INFO] [1796521274.886483214] [closed_loop_follower_node]:  search: turn +26.3 deg toward tag 11
+[INFO] [1796521277.125988577] [closed_loop_follower_node]:    tag 11 (9 frames): used (r=0.67 m, meas=(0.589, 0.926, -132.4 deg))
+[INFO] [1796521277.133566373] [closed_loop_follower_node]:    pose (+0.596, +0.923, -135.0 deg) std 2.4 cm / 3.7 deg
+[INFO] [1796521277.137253244] [closed_loop_follower_node]:  turn -46.6 deg  (waypoint 25 cm away)
+[INFO] [1796521279.480014736] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=0.68 m, meas=(0.623, 0.948, 160.6 deg))
+[INFO] [1796521279.482649414] [closed_loop_follower_node]:    pose (+0.600, +0.927, +161.5 deg) std 2.2 cm / 3.9 deg
+[INFO] [1796521279.486494403] [closed_loop_follower_node]:  turn +18.0 deg  (waypoint 25 cm away)
+[INFO] [1796521281.598100642] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=0.67 m, meas=(0.587, 0.939, -168.1 deg))
+[INFO] [1796521281.600592618] [closed_loop_follower_node]:    pose (+0.598, +0.929, -170.5 deg) std 2.0 cm / 3.6 deg
+[INFO] [1796521281.602759346] [closed_loop_follower_node]:  turn -9.6 deg  (waypoint 25 cm away)
+[INFO] [1796521283.576089109] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=0.68 m, meas=(0.627, 0.954, 175.9 deg))
+[INFO] [1796521283.578366511] [closed_loop_follower_node]:    pose (+0.603, +0.933, +177.2 deg) std 1.8 cm / 3.3 deg
+[INFO] [1796521283.580764167] [closed_loop_follower_node]:  drive +25.2 cm  (waypoint 25 cm away)
+[INFO] [1796521286.355894838] [closed_loop_follower_node]:    pose (+0.351, +0.945, +177.2 deg) std 2.6 cm / 3.6 deg  (no tag, dead reckoning; camera 8 frames, apriltag 8 frames)
+[INFO] [1796521286.360002421] [closed_loop_follower_node]: === reached waypoint 3: estimate (+0.351, +0.945, +177.2 deg), estimated error 1.6 cm, +2.8 deg
+[INFO] [1796521286.363562371] [closed_loop_follower_node]: === waypoint 4: (0.35, 1.5089, 1.5708)
+[INFO] [1796521286.366101323] [closed_loop_follower_node]:  turn -87.2 deg  (waypoint 56 cm away)
+[INFO] [1796521289.121108333] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=2.11 m, meas=(0.698, 0.662, 66.1 deg))
+[INFO] [1796521289.123469012] [closed_loop_follower_node]:    tag 7 (8 frames): rejected (heading off by +45 deg)
+[INFO] [1796521289.128076886] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=1.54 m, meas=(0.524, 0.899, 57.2 deg))
+[INFO] [1796521289.130739948] [closed_loop_follower_node]:    pose (+0.359, +0.942,  +61.4 deg) std 2.6 cm / 5.1 deg
+[INFO] [1796521289.138529923] [closed_loop_follower_node]:  turn +29.5 deg  (waypoint 57 cm away)
+[INFO] [1796521291.409787770] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=1.54 m, meas=(0.407, 0.916, 114.6 deg))
+[INFO] [1796521291.416292124] [closed_loop_follower_node]:    pose (+0.360, +0.941, +109.4 deg) std 2.6 cm / 5.8 deg
+[INFO] [1796521291.421196183] [closed_loop_follower_node]:  turn -18.3 deg  (waypoint 57 cm away)
+[INFO] [1796521293.493307266] [closed_loop_follower_node]:    tag 7 (8 frames): rejected (heading off by +50 deg)
+[INFO] [1796521293.497961127] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=1.54 m, meas=(0.522, 0.906, 84.0 deg))
+[INFO] [1796521293.501305722] [closed_loop_follower_node]:    pose (+0.365, +0.940,  +86.3 deg) std 2.5 cm / 5.4 deg
+[INFO] [1796521293.503880298] [closed_loop_follower_node]:  turn +5.2 deg  (waypoint 57 cm away)
+[INFO] [1796521295.452031564] [closed_loop_follower_node]:    tag 8 (7 frames): used (r=1.54 m, meas=(0.361, 0.920, 99.2 deg))
+[INFO] [1796521295.456954320] [closed_loop_follower_node]:    pose (+0.365, +0.939,  +95.0 deg) std 2.5 cm / 4.5 deg
+[INFO] [1796521295.465565771] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 57 cm away)
+[INFO] [1796521298.240650408] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=1.31 m, meas=(0.346, 1.158, 99.9 deg))
+[INFO] [1796521298.242805523] [closed_loop_follower_node]:    pose (+0.343, +1.185,  +96.9 deg) std 3.2 cm / 3.7 deg
+[INFO] [1796521298.244941941] [closed_loop_follower_node]:  turn -8.1 deg  (waypoint 32 cm away)
+[INFO] [1796521300.199196387] [closed_loop_follower_node]:    tag 7 (8 frames): rejected (heading off by +65 deg)
+[INFO] [1796521300.201235622] [closed_loop_follower_node]:    tag 8 (8 frames): used (r=1.31 m, meas=(0.450, 1.143, 85.1 deg))
+[INFO] [1796521300.203302407] [closed_loop_follower_node]:    pose (+0.353, +1.181,  +87.2 deg) std 3.0 cm / 4.0 deg
+[INFO] [1796521300.205391432] [closed_loop_follower_node]:  drive +32.8 cm  (waypoint 33 cm away)
+[INFO] [1796521303.273474425] [closed_loop_follower_node]:    tag 8 (7 frames): used (r=0.98 m, meas=(0.418, 1.481, 87.2 deg))
+[INFO] [1796521303.275713026] [closed_loop_follower_node]:    pose (+0.384, +1.500,  +87.2 deg) std 3.4 cm / 3.2 deg
+[INFO] [1796521303.279072100] [closed_loop_follower_node]: === reached waypoint 4: estimate (+0.384, +1.500, +87.2 deg), estimated error 3.6 cm, +2.8 deg
+[INFO] [1796521303.282075251] [closed_loop_follower_node]: === waypoint 5: (2.0884, 1.5089, 0.0)
+[INFO] [1796521303.284783155] [closed_loop_follower_node]:  turn -86.9 deg  (waypoint 170 cm away)
+[INFO] [1796521306.047920631] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=2.29 m, meas=(0.367, 1.586, -28.8 deg))
+[INFO] [1796521306.049999760] [closed_loop_follower_node]:    pose (+0.384, +1.501,  -26.7 deg) std 3.4 cm / 8.5 deg
+[INFO] [1796521306.052021131] [closed_loop_follower_node]:  turn +27.0 deg  (waypoint 170 cm away)
+[INFO] [1796521308.288247348] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=2.08 m, meas=(0.380, 2.103, 7.7 deg))
+[INFO] [1796521308.291204824] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=1.72 m, meas=(0.336, 1.594, 31.7 deg))
+[INFO] [1796521308.293741798] [closed_loop_follower_node]:    pose (+0.382, +1.515,  +18.5 deg) std 3.3 cm / 5.0 deg
+[INFO] [1796521308.296258564] [closed_loop_follower_node]:  turn -18.7 deg  (waypoint 171 cm away)
+[INFO] [1796521310.370351238] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=2.29 m, meas=(0.342, 1.532, -8.5 deg))
+[INFO] [1796521310.374243102] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=2.08 m, meas=(0.366, 1.711, -19.4 deg))
+[INFO] [1796521310.376321970] [closed_loop_follower_node]:    pose (+0.381, +1.521,  -10.0 deg) std 3.2 cm / 5.0 deg
+[INFO] [1796521310.378691764] [closed_loop_follower_node]:  turn +9.6 deg  (waypoint 171 cm away)
+[INFO] [1796521312.388497551] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=2.07 m, meas=(0.377, 2.064, 0.1 deg))
+[INFO] [1796521312.390404657] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=1.71 m, meas=(0.294, 1.681, 24.5 deg))
+[INFO] [1796521312.392488785] [closed_loop_follower_node]:    pose (+0.376, +1.543,   +8.3 deg) std 3.1 cm / 4.2 deg
+[INFO] [1796521312.394892327] [closed_loop_follower_node]:  turn -9.5 deg  (waypoint 171 cm away)
+[INFO] [1796521314.361942432] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=2.29 m, meas=(0.386, 1.629, -3.3 deg))
+[INFO] [1796521314.363975990] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=2.07 m, meas=(0.367, 1.731, -14.7 deg))
+[INFO] [1796521314.366220320] [closed_loop_follower_node]:    pose (+0.376, +1.552,   -5.3 deg) std 3.0 cm / 4.3 deg
+[INFO] [1796521314.368630164] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 171 cm away)
+[INFO] [1796521317.144400248] [closed_loop_follower_node]:    tag 5 (7 frames): used (r=1.85 m, meas=(0.592, 1.842, -13.4 deg))
+[INFO] [1796521317.150254631] [closed_loop_follower_node]:    pose (+0.622, +1.552,   -7.4 deg) std 3.6 cm / 3.9 deg
+[INFO] [1796521317.154601475] [closed_loop_follower_node]:  turn +5.8 deg  (waypoint 147 cm away)
+[INFO] [1796521319.114954631] [closed_loop_follower_node]:    tag 5 (7 frames): used (r=1.85 m, meas=(0.604, 2.056, 0.4 deg))
+[INFO] [1796521319.117096674] [closed_loop_follower_node]:    tag 6 (7 frames): used (r=1.52 m, meas=(0.486, 1.725, 24.7 deg))
+[INFO] [1796521319.119573911] [closed_loop_follower_node]:    pose (+0.607, +1.598,   +6.2 deg) std 3.3 cm / 3.5 deg
+[INFO] [1796521319.122982046] [closed_loop_follower_node]:  turn -9.6 deg  (waypoint 148 cm away)
+[INFO] [1796521321.105402242] [closed_loop_follower_node]:    tag 3 (7 frames): used (r=2.10 m, meas=(0.602, 1.618, -5.8 deg))
+[INFO] [1796521321.110862684] [closed_loop_follower_node]:    tag 5 (7 frames): used (r=1.85 m, meas=(0.599, 1.622, -7.2 deg))
+[INFO] [1796521321.119245447] [closed_loop_follower_node]:    pose (+0.606, +1.600,   -5.0 deg) std 3.2 cm / 4.0 deg
+[INFO] [1796521321.123973577] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 149 cm away)
+[INFO] [1796521323.891791352] [closed_loop_follower_node]:    tag 3 (8 frames): used (r=1.88 m, meas=(0.853, 1.627, -4.5 deg))
+[INFO] [1796521323.897105863] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=1.62 m, meas=(0.830, 1.634, -9.2 deg))
+[INFO] [1796521323.902311159] [closed_loop_follower_node]:    pose (+0.852, +1.588,   -5.9 deg) std 3.4 cm / 3.3 deg
+[INFO] [1796521323.905970585] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 124 cm away)
+[INFO] [1796521326.678158164] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=1.39 m, meas=(1.058, 1.662, -8.7 deg))
+[INFO] [1796521326.681766758] [closed_loop_follower_node]:    pose (+1.093, +1.580,   -6.6 deg) std 3.6 cm / 3.1 deg
+[INFO] [1796521326.685234942] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 100 cm away)
+[INFO] [1796521329.452826929] [closed_loop_follower_node]:    tag 5 (8 frames): used (r=1.15 m, meas=(1.300, 1.651, -8.4 deg))
+[INFO] [1796521329.455079020] [closed_loop_follower_node]:    pose (+1.331, +1.578,   -7.1 deg) std 3.4 cm / 2.9 deg
+[INFO] [1796521329.457575110] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 76 cm away)
+[INFO] [1796521332.222457829] [closed_loop_follower_node]:    tag 5 (9 frames): used (r=0.93 m, meas=(1.531, 1.634, -7.5 deg))
+[INFO] [1796521332.225240626] [closed_loop_follower_node]:    pose (+1.562, +1.578,   -7.2 deg) std 3.1 cm / 2.7 deg
+[INFO] [1796521332.227621252] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 53 cm away)
+[INFO] [1796521334.993377465] [closed_loop_follower_node]:    pose (+1.810, +1.546,   -7.2 deg) std 3.6 cm / 3.1 deg  (no tag, dead reckoning; camera 8 frames, apriltag 9 frames)
+[INFO] [1796521335.002707428] [closed_loop_follower_node]:  no tag at this stop: searching before driving
+[INFO] [1796521335.009932794] [closed_loop_follower_node]:  search: turn -20.3 deg toward tag 4
+[INFO] [1796521337.098384283] [closed_loop_follower_node]:    pose (+1.810, +1.546,  -27.5 deg) std 3.6 cm / 8.7 deg  (no tag, dead reckoning; camera 8 frames, apriltag 8 frames)
+[INFO] [1796521337.100543044] [closed_loop_follower_node]:  search: turn +51.7 deg toward tag 5
+[INFO] [1796521339.663966314] [closed_loop_follower_node]:    pose (+1.810, +1.546,  +24.2 deg) std 3.6 cm / 21.0 deg  (no tag, dead reckoning; camera 8 frames, apriltag 9 frames)
+[INFO] [1796521339.666358295] [closed_loop_follower_node]:  search: sweep, turn +40 deg
+[INFO] [1796521342.062187868] [closed_loop_follower_node]:    tag 6 (8 frames): used (r=0.91 m, meas=(1.856, 1.534, 107.6 deg))
+[INFO] [1796521342.066908967] [closed_loop_follower_node]:    tag 7 (8 frames): used (r=1.06 m, meas=(1.826, 1.574, 101.4 deg))
+[INFO] [1796521342.070218512] [closed_loop_follower_node]:    pose (+1.819, +1.549, +104.0 deg) std 2.9 cm / 3.5 deg
+[INFO] [1796521342.078593205] [closed_loop_follower_node]:  turn -112.6 deg  (waypoint 27 cm away)
+[INFO] [1796521346.160802203] [closed_loop_follower_node]:    pose (+1.819, +1.549,   -8.6 deg) std 2.9 cm / 29.5 deg  (no tag, dead reckoning; camera 7 frames, apriltag 8 frames)
+[INFO] [1796521346.163283086] [closed_loop_follower_node]:  drive +27.2 cm  (waypoint 27 cm away)
+[INFO] [1796521349.027214714] [closed_loop_follower_node]:    pose (+2.088, +1.509,   -8.6 deg) std 14.4 cm / 29.5 deg  (no tag, dead reckoning; camera 9 frames, apriltag 9 frames)
+[INFO] [1796521349.029319050] [closed_loop_follower_node]:  face: turn +8.6 deg to the waypoint heading
+[INFO] [1796521351.019165606] [closed_loop_follower_node]:    pose (+2.088, +1.509,   +0.0 deg) std 14.4 cm / 29.8 deg  (no tag, dead reckoning; camera 8 frames, apriltag 8 frames)
+[INFO] [1796521351.024457514] [closed_loop_follower_node]: === reached waypoint 5: estimate (+2.088, +1.509, +0.0 deg), estimated error 0.0 cm, +0.0 deg
+[INFO] [1796521351.028251622] [closed_loop_follower_node]: === waypoint 6: (2.0884, 2.0884, 1.5708)
+[INFO] [1796521351.032275563] [closed_loop_follower_node]:  turn +90.0 deg  (waypoint 58 cm away)
+[INFO] [1796521354.078626306] [closed_loop_follower_node]:    tag 6 (7 frames): used (r=1.08 m, meas=(2.091, 1.388, 110.0 deg))
+[INFO] [1796521354.080769599] [closed_loop_follower_node]:    tag 7 (7 frames): used (r=1.29 m, meas=(2.030, 1.435, 101.7 deg))
+[INFO] [1796521354.083424017] [closed_loop_follower_node]:    pose (+2.064, +1.432, +106.2 deg) std 6.3 cm / 3.9 deg
+[INFO] [1796521354.085695013] [closed_loop_follower_node]:  turn -18.3 deg  (waypoint 66 cm away)
+[INFO] [1796521356.148582234] [closed_loop_follower_node]:    tag 6 (7 frames): used (r=1.08 m, meas=(2.083, 1.386, 90.3 deg))
+[INFO] [1796521356.150857918] [closed_loop_follower_node]:    pose (+2.070, +1.417,  +89.6 deg) std 5.1 cm / 4.4 deg
+[INFO] [1796521356.153134695] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 67 cm away)
+[INFO] [1796521358.922828950] [closed_loop_follower_node]:    tag 6 (9 frames): used (r=0.84 m, meas=(2.053, 1.627, 93.6 deg))
+[INFO] [1796521358.925109321] [closed_loop_follower_node]:    pose (+2.062, +1.647,  +91.7 deg) std 3.9 cm / 3.3 deg
+[INFO] [1796521358.928974937] [closed_loop_follower_node]:  turn -5.1 deg  (waypoint 44 cm away)
+[INFO] [1796521360.859252741] [closed_loop_follower_node]:    tag 6 (7 frames): used (r=0.84 m, meas=(2.092, 1.638, 86.0 deg))
+[INFO] [1796521360.865400602] [closed_loop_follower_node]:    pose (+2.073, +1.644,  +86.3 deg) std 3.2 cm / 3.1 deg
+[INFO] [1796521360.874777700] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 45 cm away)
+[INFO] [1796521363.651629786] [closed_loop_follower_node]:    pose (+2.089, +1.893,  +86.3 deg) std 3.7 cm / 3.5 deg  (no tag, dead reckoning; camera 8 frames, apriltag 9 frames)
+[INFO] [1796521363.654587315] [closed_loop_follower_node]:  no tag at this stop: searching before driving
+[INFO] [1796521363.657109238] [closed_loop_follower_node]:  search: turn +29.1 deg toward tag 6
+[INFO] [1796521365.921956908] [closed_loop_follower_node]:    tag 6 (7 frames): used (r=0.62 m, meas=(2.049, 1.857, 132.7 deg))
+[INFO] [1796521365.924503673] [closed_loop_follower_node]:    tag 7 (7 frames): used (r=0.98 m, meas=(2.029, 1.893, 124.0 deg))
+[INFO] [1796521365.926855656] [closed_loop_follower_node]:    pose (+2.065, +1.882, +128.5 deg) std 2.6 cm / 2.9 deg
+[INFO] [1796521365.929606371] [closed_loop_follower_node]:  turn -45.0 deg  (waypoint 21 cm away)
+[INFO] [1796521368.271538731] [closed_loop_follower_node]:    pose (+2.065, +1.882,  +83.4 deg) std 2.6 cm / 17.0 deg  (no tag, dead reckoning; camera 8 frames, apriltag 8 frames)
+[INFO] [1796521368.273933732] [closed_loop_follower_node]:  drive +20.8 cm  (waypoint 21 cm away)
+[INFO] [1796521370.886565767] [closed_loop_follower_node]:    pose (+2.088, +2.088,  +83.4 deg) std 6.8 cm / 17.1 deg  (no tag, dead reckoning; camera 7 frames, apriltag 8 frames)
+[INFO] [1796521370.895239718] [closed_loop_follower_node]:  face: turn +6.6 deg to the waypoint heading
+[INFO] [1796521372.866111832] [closed_loop_follower_node]:    pose (+2.088, +2.088,  +90.0 deg) std 6.8 cm / 17.4 deg  (no tag, dead reckoning; camera 7 frames, apriltag 7 frames)
+[INFO] [1796521372.877673628] [closed_loop_follower_node]: === reached waypoint 6: estimate (+2.088, +2.088, +90.0 deg), estimated error 0.0 cm, +0.0 deg
+[INFO] [1796521372.883489212] [closed_loop_follower_node]: === waypoint 7: (0.35, 2.0884, 3.1416)
+[INFO] [1796521372.887360192] [closed_loop_follower_node]:  turn +90.0 deg  (waypoint 174 cm away)
+[INFO] [1796521375.926800671] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=2.06 m, meas=(2.045, 1.584, -170.9 deg))
+[INFO] [1796521375.928856207] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=2.20 m, meas=(2.104, 1.856, -155.2 deg))
+[INFO] [1796521375.932357985] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=2.49 m, meas=(2.093, 1.960, -153.9 deg))
+[INFO] [1796521375.936810138] [closed_loop_follower_node]:    pose (+2.088, +2.041, -161.1 deg) std 6.1 cm / 5.0 deg
+[INFO] [1796521375.939161808] [closed_loop_follower_node]:  turn -20.5 deg  (waypoint 174 cm away)
+[INFO] [1796521378.035631663] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=2.06 m, meas=(2.057, 1.837, 156.3 deg))
+[INFO] [1796521378.040670718] [closed_loop_follower_node]:    pose (+2.086, +2.027, +165.7 deg) std 5.9 cm / 6.2 deg
+[INFO] [1796521378.045030323] [closed_loop_follower_node]:  turn +12.3 deg  (waypoint 174 cm away)
+[INFO] [1796521380.092840146] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=2.05 m, meas=(2.038, 1.605, 175.3 deg))
+[INFO] [1796521380.096881015] [closed_loop_follower_node]:    tag 10 (8 frames): used (r=2.20 m, meas=(2.126, 1.782, -167.6 deg))
+[INFO] [1796521380.100405968] [closed_loop_follower_node]:    tag 11 (8 frames): used (r=2.49 m, meas=(2.144, 1.877, -165.9 deg))
+[INFO] [1796521380.105322945] [closed_loop_follower_node]:    pose (+2.090, +1.972, -175.9 deg) std 5.2 cm / 4.3 deg
+[INFO] [1796521380.115374338] [closed_loop_follower_node]:  turn -7.9 deg  (waypoint 174 cm away)
+[INFO] [1796521382.070566009] [closed_loop_follower_node]:    tag 9 (9 frames): used (r=2.05 m, meas=(2.052, 1.900, 159.4 deg))
+[INFO] [1796521382.072933877] [closed_loop_follower_node]:    tag 10 (9 frames): used (r=2.20 m, meas=(2.070, 1.967, 178.1 deg))
+[INFO] [1796521382.075877136] [closed_loop_follower_node]:    pose (+2.086, +1.966, +172.4 deg) std 4.8 cm / 4.1 deg
+[INFO] [1796521382.078371404] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 174 cm away)
+[INFO] [1796521384.851672825] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=1.82 m, meas=(1.816, 1.829, 160.5 deg))
+[INFO] [1796521384.854001215] [closed_loop_follower_node]:    pose (+1.835, +1.975, +169.3 deg) std 4.9 cm / 3.8 deg
+[INFO] [1796521384.856361062] [closed_loop_follower_node]:  turn +6.3 deg  (waypoint 149 cm away)
+[INFO] [1796521386.825099956] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=1.81 m, meas=(1.795, 1.589, 175.5 deg))
+[INFO] [1796521386.828289299] [closed_loop_follower_node]:    tag 10 (7 frames): used (r=1.98 m, meas=(1.923, 1.708, -165.8 deg))
+[INFO] [1796521386.833158257] [closed_loop_follower_node]:    pose (+1.840, +1.909, +179.5 deg) std 4.4 cm / 3.7 deg
+[INFO] [1796521386.835482221] [closed_loop_follower_node]:  turn -6.4 deg  (waypoint 150 cm away)
+[INFO] [1796521388.791138619] [closed_loop_follower_node]:    tag 9 (9 frames): used (r=1.82 m, meas=(1.810, 1.982, 177.3 deg))
+[INFO] [1796521388.795749099] [closed_loop_follower_node]:    pose (+1.837, +1.915, +174.4 deg) std 4.2 cm / 4.1 deg
+[INFO] [1796521388.802658699] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 150 cm away)
+[INFO] [1796521391.576990888] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=1.57 m, meas=(1.564, 1.990, 177.7 deg))
+[INFO] [1796521391.579130120] [closed_loop_follower_node]:    pose (+1.584, +1.948, +175.4 deg) std 4.3 cm / 3.7 deg
+[INFO] [1796521391.581984425] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 124 cm away)
+[INFO] [1796521394.351728042] [closed_loop_follower_node]:    tag 9 (9 frames): used (r=1.34 m, meas=(1.329, 1.992, 179.0 deg))
+[INFO] [1796521394.353933937] [closed_loop_follower_node]:    pose (+1.334, +1.974, +176.5 deg) std 4.2 cm / 3.3 deg
+[INFO] [1796521394.357161716] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 99 cm away)
+[INFO] [1796521397.132923598] [closed_loop_follower_node]:    tag 9 (7 frames): used (r=1.10 m, meas=(1.091, 1.988, -179.8 deg))
+[INFO] [1796521397.137352419] [closed_loop_follower_node]:    pose (+1.086, +1.989, +177.6 deg) std 3.8 cm / 3.0 deg
+[INFO] [1796521397.142979366] [closed_loop_follower_node]:  turn -5.4 deg  (waypoint 74 cm away)
+[INFO] [1796521399.077550398] [closed_loop_follower_node]:    tag 9 (9 frames): used (r=1.10 m, meas=(1.076, 2.064, 172.1 deg))
+[INFO] [1796521399.083744977] [closed_loop_follower_node]:    pose (+1.084, +2.005, +172.2 deg) std 3.3 cm / 3.3 deg
+[INFO] [1796521399.087360552] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 74 cm away)
+[INFO] [1796521401.870939344] [closed_loop_follower_node]:    pose (+0.837, +2.039, +172.2 deg) std 3.8 cm / 3.6 deg  (no tag, dead reckoning; camera 7 frames, apriltag 8 frames)
+[INFO] [1796521401.872686145] [closed_loop_follower_node]:  no tag at this stop: searching before driving
+[INFO] [1796521401.874375812] [closed_loop_follower_node]:  search: turn +21.9 deg toward tag 9
+[INFO] [1796521404.035732615] [closed_loop_follower_node]:    tag 9 (9 frames): used (r=0.86 m, meas=(0.841, 2.017, -155.0 deg))
+[INFO] [1796521404.037752164] [closed_loop_follower_node]:    tag 10 (9 frames): used (r=1.19 m, meas=(0.843, 2.060, -149.5 deg))
+[INFO] [1796521404.040032223] [closed_loop_follower_node]:    pose (+0.839, +2.038, -154.4 deg) std 3.1 cm / 3.3 deg
+[INFO] [1796521404.042206869] [closed_loop_follower_node]:  turn -31.5 deg  (waypoint 49 cm away)
+[INFO] [1796521406.243206843] [closed_loop_follower_node]:    pose (+0.839, +2.038, +174.1 deg) std 3.1 cm / 12.5 deg  (no tag, dead reckoning; camera 8 frames, apriltag 9 frames)
+[INFO] [1796521406.246090001] [closed_loop_follower_node]:  drive +25.0 cm  (waypoint 49 cm away)
+[INFO] [1796521409.020335524] [closed_loop_follower_node]:    pose (+0.590, +2.064, +174.1 deg) std 6.4 cm / 12.6 deg  (no tag, dead reckoning; camera 8 frames, apriltag 8 frames)
+[INFO] [1796521409.022699590] [closed_loop_follower_node]:  no tag at this stop: searching before driving
+[INFO] [1796521409.024753044] [closed_loop_follower_node]:  search: turn +27.6 deg toward tag 9
+[INFO] [1796521411.256156192] [closed_loop_follower_node]:    tag 9 (8 frames): used (r=0.68 m, meas=(0.621, 2.112, -159.6 deg))
+[INFO] [1796521411.258258238] [closed_loop_follower_node]:    pose (+0.609, +2.092, -159.5 deg) std 4.0 cm / 3.9 deg
+[INFO] [1796521411.260360648] [closed_loop_follower_node]:  turn -19.6 deg  (waypoint 26 cm away)
+[INFO] [1796521413.347831155] [closed_loop_follower_node]:    pose (+0.609, +2.092, -179.1 deg) std 4.0 cm / 8.8 deg  (no tag, dead reckoning; camera 7 frames, apriltag 7 frames)
+[INFO] [1796521413.352602202] [closed_loop_follower_node]:  drive +25.9 cm  (waypoint 26 cm away)
+[INFO] [1796521416.160596000] [closed_loop_follower_node]:    pose (+0.350, +2.088, -179.1 deg) std 5.8 cm / 8.9 deg  (no tag, dead reckoning; camera 9 frames, apriltag 9 frames)
+[INFO] [1796521416.163884141] [closed_loop_follower_node]: === reached waypoint 7: estimate (+0.350, +2.088, -179.1 deg), estimated error 0.0 cm, -0.9 deg
+[INFO] [1796521416.168696749] [closed_loop_follower_node]: Done. Estimated error at each waypoint (measure the true error with a tape):
+[INFO] [1796521416.176404493] [closed_loop_follower_node]:   waypoint 1 (2.0884, 0.35, 0.0): 0.5 cm, +0.0 deg
+[INFO] [1796521416.181255171] [closed_loop_follower_node]:   waypoint 2 (2.0884, 0.9295, 1.5708): 7.4 cm, -0.8 deg
+[INFO] [1796521416.184805072] [closed_loop_follower_node]:   waypoint 3 (0.35, 0.9295, 3.1416): 1.6 cm, +2.8 deg
+[INFO] [1796521416.188857972] [closed_loop_follower_node]:   waypoint 4 (0.35, 1.5089, 1.5708): 3.6 cm, +2.8 deg
+[INFO] [1796521416.192533336] [closed_loop_follower_node]:   waypoint 5 (2.0884, 1.5089, 0.0): 0.0 cm, +0.0 deg
+[INFO] [1796521416.196211408] [closed_loop_follower_node]:   waypoint 6 (2.0884, 2.0884, 1.5708): 0.0 cm, +0.0 deg
+[INFO] [1796521416.200063327] [closed_loop_follower_node]:   waypoint 7 (0.35, 2.0884, 3.1416): 0.0 cm, -0.9 deg
+[INFO] [1796521416.204250388] [closed_loop_follower_node]: Driven 9.02 m, turned 1378 deg, 199 s
+[INFO] [1796521416.207566289] [closed_loop_follower_node]: Log: /home/ubuntu/hw2_runs/run_20261206_014011.csv

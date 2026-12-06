@@ -62,18 +62,20 @@ Combine the two: **if `d <= 2r` and `margin > 3*sigma_pos + r`, the swept lanes 
 safe interior and the robot never leaves the arena**, both guarantees inherited directly from
 quantities already computed by the existing filter and planner, not anything new to measure.
 
-## 5. Results (placeholder -- fill in after a robot run)
+## 5. Results (from the kept run, 6 Dec 2026 -- full detail in `report_hw5/report.md`)
 
 | | Coverage run |
 |---|---|
-| Log bundle (Mac, gitignored) | TBD |
-| Run CSV | TBD |
+| Log bundle (Mac, gitignored) | `runs/bundle_20261206_014423.tgz`; CSV + all 4 logs also committed under `report_hw5/data/` |
+| Run CSV | `run_20261206_014011.csv` |
 | Planned path length | 8.69 m |
-| Distance actually driven | TBD |
-| Total turning | TBD |
-| Wall-clock time | TBD |
-| Search sweeps needed | TBD |
-| Boundary-avoid triggers | TBD |
+| Distance actually driven | **9.02 m** (+3.7%) |
+| Total turning | 1378 deg |
+| Wall-clock time | **199.3 s** |
+| Search sweeps needed | 7 (incl. 1 full 40 deg sweep on the historically-hardest wp4-wp5 leg; fully recovered) |
+| Boundary-avoid triggers | **0** |
+| Waypoints reached | **7 / 7** |
+| Heading-gate rejections | 3 (tag 7, all recovered, no lost event) |
 
 ## 6. What's still needed before the HW5 report is complete
 1. **Place the 12 tags** at the new 8 ft arena positions in `landmarks_hw5.txt`, tape-measure to

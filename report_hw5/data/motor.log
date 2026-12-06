@@ -1,0 +1,169 @@
+[INFO] [1796521205.355600673] [motor_controller_node]: Serial connection established on /dev/ttyUSB0
+[INFO] [1796521205.358485234] [motor_controller_node]: Motor Controller Node with IMU started
+[INFO] [1796521205.359009169] [motor_controller_node]: Listening for motor commands on topic: motor_commands
+[INFO] [1796521205.359516543] [motor_controller_node]: Publishing IMU data on topic: imu_data
+[INFO] [1796521205.360013240] [motor_controller_node]: Safety timeout set to 0.15 seconds
+[INFO] [1796521205.360522384] [motor_controller_node]: Requesting IMU data at 50Hz
+[WARN] [1796521205.511800787] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521217.677029115] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521218.787130653] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521220.459515580] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521221.600471938] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521223.235959979] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521224.394051760] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521226.017760146] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521227.144069960] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521228.789868929] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521229.938504197] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521231.571870987] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521231.923161719] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521233.557824729] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521234.683948318] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521236.319027179] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521237.949270490] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521239.563553636] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521239.883351078] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521241.565881894] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521242.985269214] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521244.615900617] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521245.478718446] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521247.112816551] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521248.227477480] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521249.882032280] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521251.276726810] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521252.958889768] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521254.348185295] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521255.994174034] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521256.534728208] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521258.198922327] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521259.337823595] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521260.989922806] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521262.093221583] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521263.756108796] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521264.903945191] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521266.544897662] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521267.709454186] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521269.321562317] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521270.463290845] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521272.101003624] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521273.262626832] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521274.891347846] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521275.468871895] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521277.141082245] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521277.865769240] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521279.490466106] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521279.960228543] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521281.606556682] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521281.942220981] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521283.585275899] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521284.695973070] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521286.370204375] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521287.505661588] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521289.142302207] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521289.749569710] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521291.429284895] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521291.857914098] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521293.507538734] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521293.834260061] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521295.470712319] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521296.597864854] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521298.248950621] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521298.584881301] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521300.208770452] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521301.635598400] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521303.288359876] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521304.434288374] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521306.055964815] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521306.634769237] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521308.302767294] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521308.727312135] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521310.382905488] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521310.761226550] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521312.399195267] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521312.740252420] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521314.376222493] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521315.496084796] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521317.161083539] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521317.478829573] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521319.132949637] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521319.469763133] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521321.127981842] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521322.266177982] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521323.910582625] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521325.060765559] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521326.691001204] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521327.818056558] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521329.461427079] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521330.574472898] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521332.231991950] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521333.338763004] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521335.014311147] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521335.471393040] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521337.104197053] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521338.027645502] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521339.670381247] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521340.413660321] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521342.084192599] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521342.902310132] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521343.721533038] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521344.529142489] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521346.171742358] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521347.375694214] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521349.034662050] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521349.410663397] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521351.040898891] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521352.457540603] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521354.089120439] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521354.498091839] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521356.156996925] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521357.297480369] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521358.936570965] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521359.233422290] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521360.880348086] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521361.991047781] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521363.661183855] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521364.280632081] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521365.933603544] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521366.630278882] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521368.277315358] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521369.274749063] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521370.902823872] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521371.225867425] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521372.891007067] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521374.282996966] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521375.942984509] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521376.417051653] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521378.052168090] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521378.451167100] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521380.120538544] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521380.433286666] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521382.082205146] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521383.238513835] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521384.860262093] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521385.178129690] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521386.838567870] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521387.154538780] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521388.810842880] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521389.960889475] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521391.585472973] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521392.705602112] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521394.363274788] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521395.507476505] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521397.148812815] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521397.440025891] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521399.093751008] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521400.234923920] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521401.878663077] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521402.421933310] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521404.044764781] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521404.615048605] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521406.251456126] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521407.366912930] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521409.032348970] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521409.654723030] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521411.267702782] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521411.695298076] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521413.359252334] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521414.541157950] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[INFO] [1796521416.222500027] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[WARN] [1796521416.386085340] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
